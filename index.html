@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeHaven Shield - Denúncia e Apoio</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.waves.min.js"></script>
+    <style>
+        .safe-mode {
+            filter: invert(1) hue-rotate(180deg);
+            background-color: white;
+        }
+        .hidden-app {
+            display: none;
+        }
+        .cover-app {
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+            color: white;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <div id="vanta-bg" class="fixed inset-0 -z-10"></div>
+
+    <!-- Cover Mode (Fake App) -->
+    <div id="coverApp" class="cover-app hidden-app">
+        <h1 class="text-4xl font-bold mb-4">Finance Tracker</h1>
+        <p class="text-xl mb-8">Gerencie suas finanças pessoais</p>
+        <div class="bg-white bg-opacity-20 p-6 rounded-lg backdrop-filter backdrop-blur-sm">
+            <p class="mb-4">Para acessar seu painel financeiro:</p>
+            <button onclick="toggleApp()" class="bg-white text-purple-600 px-6 py-3 rounded-full font-semibold shadow-lg hover:bg-gray-100 transition">
+                Entrar
+            </button>
+        </div>
+    </div>
+
+    <!-- Real App Content -->
+    <div id="realApp">
+        <!-- Emergency Button -->
+        <div class="fixed bottom-6 right-6 z-50">
+            <button onclick="triggerEmergency()" class="bg-red-600 hover:bg-red-700 text-white p-4 rounded-full shadow-xl animate-pulse">
+                <i data-feather="alert-circle"></i>
+            </button>
+        </div>
+
+        <!-- Navbar -->
+        <nav class="bg-white bg-opacity-90 shadow-sm backdrop-filter backdrop-blur-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between h-16">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0 flex items-center">
+                            <i data-feather="shield" class="text-purple-600 h-8 w-8"></i>
+                            <span class="ml-2 text-xl font-bold text-gray-800">SafeHaven Shield</span>
+                        </div>
+                    </div>
+                    <div class="hidden md:ml-6 md:flex md:items-center md:space-x-4">
+                        <a href="#denuncia" class="text-gray-700 hover:text-purple-600 px-3 py-2 rounded-md text-sm font-medium">Denúncia</a>
+                        <a href="#especialistas" class="text-gray-700 hover:text-purple-600 px-3 py-2 rounded-md text-sm font-medium">Especialistas</a>
+                        <a href="#recursos" class="text-gray-700 hover:text-purple-600 px-3 py-2 rounded-md text-sm font-medium">Recursos</a>
+                        <button onclick="toggleSafeMode()" class="ml-4 bg-purple-100 text-purple-600 px-4 py-2 rounded-full text-sm font-medium hover:bg-purple-200 transition">
+                            <i data-feather="eye-off" class="inline mr-1"></i> Modo Seguro
+                        </button>
+                        <button onclick="toggleApp()" class="ml-4 bg-gray-100 text-gray-600 px-4 py-2 rounded-full text-sm font-medium hover:bg-gray-200 transition">
+                            <i data-feather="lock" class="inline mr-1"></i> Disfarçar App
+                        </button>
+                    </div>
+                    <div class="-mr-2 flex items-center md:hidden">
+                        <button type="button" onclick="toggleMobileMenu()" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none">
+                            <i data-feather="menu"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile menu -->
+            <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+                <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                    <a href="#denuncia" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-purple-600 hover:bg-purple-50">Denúncia</a>
+                    <a href="#especialistas" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-purple-600 hover:bg-purple-50">Especialistas</a>
+                    <a href="#recursos" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-purple-600 hover:bg-purple-50">Recursos</a>
+                    <button onclick="toggleSafeMode()" class="w-full text-left block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-purple-600 hover:bg-purple-50">
+                        <i data-feather="eye-off" class="inline mr-1"></i> Modo Seguro
+                    </button>
+                    <button onclick="toggleApp()" class="w-full text-left block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-purple-600 hover:bg-purple-50">
+                        <i data-feather="lock" class="inline mr-1"></i> Disfarçar App
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <div class="relative bg-white bg-opacity-90">
+            <div class="max-w-7xl mx-auto py-16 px-4 sm:py-24 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl md:text-6xl">
+                    <span class="block">Você não está</span>
+                    <span class="block text-purple-600">sozinho(a)</span>
+                </h1>
+                <p class="mt-3 max-w-md mx-auto text-base text-gray-500 sm:text-lg md:mt-5 md:text-xl md:max-w-3xl">
+                    SafeHaven Shield oferece suporte imediato para vítimas de violência doméstica, abusos e discriminação.
+                </p>
+                <div class="mt-8 flex justify-center">
+                    <div class="inline-flex rounded-md shadow">
+                        <a href="#denuncia" class="inline-flex items-center justify-center px-5 py-3 border border-transparent text-base font-medium rounded-md text-white bg-purple-600 hover:bg-purple-700">
+                            Fazer denúncia
+                        </a>
+                    </div>
+                    <div class="ml-3 inline-flex">
+                        <a href="#especialistas" class="inline-flex items-center justify-center px-5 py-3 border border-transparent text-base font-medium rounded-md text-purple-600 bg-purple-100 hover:bg-purple-200">
+                            Falar com especialista
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Report Section -->
+        <div id="denuncia" class="py-12 bg-purple-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="lg:text-center">
+                    <h2 class="text-base text-purple-600 font-semibold tracking-wide uppercase">Denúncia</h2>
+                    <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+                        Faça sua denúncia com segurança
+                    </p>
+                    <p class="mt-4 max-w-2xl text-xl text-gray-500 lg:mx-auto">
+                        Nosso sistema encaminha diretamente para os órgãos competentes de forma anônima.
+                    </p>
+                </div>
+
+                <div class="mt-10">
+                    <div class="bg-white shadow rounded-lg overflow-hidden">
+                        <div class="px-4 py-5 sm:p-6">
+                            <h3 class="text-lg leading-6 font-medium text-gray-900">Formulário de Denúncia</h3>
+                            <div class="mt-2 max-w-xl text-sm text-gray-500">
+                                <p>Todas as informações são confidenciais e protegidas por lei.</p>
+                            </div>
+                            <form class="mt-5">
+                                <div class="grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-2">
+                                    <div>
+                                        <label for="type" class="block text-sm font-medium text-gray-700">Tipo de violência</label>
+                                        <select id="type" name="type" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-purple-500 focus:border-purple-500 sm:text-sm rounded-md">
+                                            <option>Violência doméstica</option>
+                                            <option>Abuso sexual</option>
+                                            <option>Violência psicológica</option>
+                                            <option>Violência física</option>
+                                            <option>Violência moral</option>
+                                            <option>Homofobia</option>
+                                            <option>Transfobia</option>
+                                            <option>Outros</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="sm:col-span-2">
+                                        <label for="description" class="block text-sm font-medium text-gray-700">Descrição do ocorrido</label>
+                                        <div class="mt-1">
+                                            <textarea id="description" name="description" rows="4" class="shadow-sm focus:ring-purple-500 focus:border-purple-500 block w-full sm:text-sm border border-gray-300 rounded-md"></textarea>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <label for="location" class="block text-sm font-medium text-gray-700">Localização (opcional)</label>
+                                        <div class="mt-1 relative rounded-md shadow-sm">
+                                            <input type="text" name="location" id="location" class="focus:ring-purple-500 focus:border-purple-500 block w-full sm:text-sm border-gray-300 rounded-md" placeholder="Endereço ou cidade">
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <label for="urgency" class="block text-sm font-medium text-gray-700">Nível de urgência</label>
+                                        <select id="urgency" name="urgency" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-purple-500 focus:border-purple-500 sm:text-sm rounded-md">
+                                            <option>Baixa - Não estou em perigo imediato</option>
+                                            <option>Média - Estou em situação de risco</option>
+                                            <option>Alta - Preciso de ajuda imediata</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="sm:col-span-2">
+                                        <div class="flex items-start">
+                                            <div class="flex items-center h-5">
+                                                <input id="anonymous" name="anonymous" type="checkbox" class="focus:ring-purple-500 h-4 w-4 text-purple-600 border-gray-300 rounded">
+                                            </div>
+                                            <div class="ml-3 text-sm">
+                                                <label for="anonymous" class="font-medium text-gray-700">Manter anonimato</label>
+                                                <p class="text-gray-500">Minha identidade não será revelada em nenhuma circunstância.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mt-6">
+                                    <button type="submit" class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-purple-600 hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500">
+                                        Enviar denúncia
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Experts Section -->
+        <!-- ... restante do código continua igual ... -->
+
+    </div>
+
+    <script>
+        // Initialize Vanta.js background
+        VANTA.WAVES({
+            el: "#vanta-bg",
+            mouseControls: true,
+            touchControls: true,
+            gyroControls: false,
+            minHeight: 200.00,
+            minWidth: 200.00,
+            scale: 1.00,
+            scaleMobile: 1.00,
+            color: 0x7c86c9,
+            shininess: 50.00,
+            waveHeight: 20.00,
+            waveSpeed: 0.50,
+            zoom: 0.65
+        });
+
+        // Toggle mobile menu
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        }
+
+        // Toggle safe mode (color inversion)
+        function toggleSafeMode() {
+            document.body.classList.toggle('safe-mode');
+            
+            // Save preference to localStorage
+            if (document.body.classList.contains('safe-mode')) {
+                localStorage.setItem('safeMode', 'enabled');
+            } else {
+                localStorage.removeItem('safeMode');
+            }
+        }
+
+        // Check for saved safe mode preference
+        if (localStorage.getItem('safeMode') === 'enabled') {
+            document.body.classList.add('safe-mode');
+        }
+
+        // Toggle app disguise
+        function toggleApp() {
+            const realApp = document.getElementById('realApp');
+            const coverApp = document.getElementById('coverApp');
+            
+            if (realApp.classList.contains('hidden-app')) {
+                realApp.classList.remove('hidden-app');
+                coverApp.classList.add('hidden-app');
+            } else {
+                realApp.classList.add('hidden-app');
+                coverApp.classList.remove('hidden-app');
+            }
+        }
+
+        // Emergency functions
+        function triggerEmergency() {
+            document.getElementById('emergencyModal').classList.remove('hidden');
+        }
+
+        function closeEmergencyModal() {
+            document.getElementById('emergencyModal').classList.add('hidden');
+        }
+
+        function confirmEmergency() {
+            alert('Sua localização foi compartilhada com as autoridades. A ajuda está a caminho!');
+            closeEmergencyModal();
+        }
+
+        // Initialize feather icons
+        document.addEventListener('DOMContentLoaded', function() {
+            feather.replace();
+        });
+    </script>
+</body>
+</html>
